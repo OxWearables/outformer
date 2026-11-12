@@ -1,0 +1,24 @@
+model: rf
+
+# feats: 
+  # - light
+  # - log1_light
+  # - norm_log1_light
+  # - temperature
+  # - norm_temp
+  # - cartesian_time
+  # - acc_feats
+
+upsample_minority: false
+
+mode_smoothing: false 
+smoothing_half_window_secs: 0
+
+standard_scaler: true
+n_estimators: 100
+criterion: "gini"
+max_depth: 20  # Limit the depth of the tree
+min_samples_leaf: 0.01  # Each leaf should have at least 1% of the samples
+max_features: "sqrt"
+class_weight: "balanced_subsample"
+n_jobs: 20

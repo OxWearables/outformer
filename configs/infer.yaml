@@ -1,0 +1,8 @@
+defaults:
+  - data: c24_5min_5min
+  - model: bestformer_small
+  - _self_
+
+cwa_fp: ???  # required: pass cwa_fp=path/to/file.cwa
+model_ckpt: "ckpt/outformer.ckpt"  # where run_outformer.py downloads the released checkpoint
+save_dir: "predictions"

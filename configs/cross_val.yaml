@@ -1,0 +1,12 @@
+defaults:
+  - data: c24_light
+  - model: kmeans
+  - _self_
+
+k_folds: 5
+seed: 42
+
+# WandB logging
+project_name: "outdoor_light"
+run_name: null
+disable_log: True

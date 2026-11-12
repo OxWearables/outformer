@@ -1,0 +1,15 @@
+defaults:
+  - scaling: outformer
+  - _self_
+
+# Train-val parameters
+disable_log: false
+
+# W&B logging
+project_name: "outdoor_scaling_small"
+
+# sweep parameters
+method: random
+metric:
+  goal: minimize
+  name: loss

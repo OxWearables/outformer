@@ -1,0 +1,47 @@
+# TEST (2 random participants, not saved): 30 second windows, scalar features, accelerometer features and embeddings
+dataset: CAPTURE24
+save: false
+overwrite: false
+
+# subset of participants
+subset_pids: null
+n_rand_participants: 2
+seed: null
+num_workers: 1 
+batch_size: 128
+device: 0 
+
+# actipy processing
+lowpass_hz: null # or int
+calibrate_gravity: true
+detect_nonwear: true
+actipy_resample_hz: 30
+drop_nan: true
+
+# label merging
+drop_all_undefined: true
+drop_any_undefined: false
+max_end_secs: 1
+max_left_secs: null
+max_right_secs: null
+
+# window creation
+window_secs: 30
+window_stride_secs: null 
+token_secs: null
+drop_underfill_windows: true
+drop_overfill_windows: true
+
+# data resampling
+resample_accel_hz: null
+resample_light_per_minute: 2
+resample_temp_per_minute: 2
+resample_label_per_minute: 2
+
+# data features
+log1_light: true
+min_max_scale_light: true
+min_max_scale_temp: true
+cartesian_time: true
+acc_window_feats: true
+acc_ssl_embeds: true

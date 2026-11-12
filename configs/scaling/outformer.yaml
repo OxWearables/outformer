@@ -1,0 +1,26 @@
+# @package _global_
+defaults:
+  - /data: elsa_scale
+  - /model: scaleformer
+  - _self_
+
+# search space
+parameters:
+  # data parameters
+  data:
+    train_set:
+      values: ["ELSA", "CAPTURE24"]
+    label_set:
+      values: ["manual", "vlm"]
+    num_participants:
+      distribution: int_uniform
+      min: 1
+      max: 20 
+  
+  # model parameters
+  model:
+    # architecture related
+    num_layers:
+      distribution: int_uniform
+      min: 4
+      max: 8

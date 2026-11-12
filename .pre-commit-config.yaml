@@ -1,0 +1,23 @@
+repos:
+  - repo: local # specifies which repository we should download pre-commit hooks from, e.g. for black, the repo is https://github.com/psf/black. In this case, this a locally defined pre-commit hook
+    hooks: # can list a number of hooks to use from the specified repository
+      - id: clear-notebook-output # here we define the custom clear-notebook-output hook, starting with giving it a unique id
+        name: clear notebook output # the name of the hook. 
+        files: \.ipynb$ # this pattern specifies that the hook targets files ending with .ipynb
+        stages: [pre-commit] # this specifies that this hook is applied before commits
+        language: system # this specifies the language used to install the hook, and then below is the executable that is run
+        entry: jupyter nbconvert --clear-output --inplace # running this followed by a ipynb will clear the output
+  - repo: https://github.com/psf/black
+    rev: 25.1.0
+    hooks:
+      - id: black
+        # It is recommended to specify the latest version of Python
+        # supported by your project here, or alternatively use
+        # pre-commit's default_language_version, see
+        # https://pre-commit.com/#top_level-default_language_version
+        language_version: python3.10
+  - repo: https://github.com/pycqa/isort
+    rev: 6.0.1
+    hooks:
+      - id: isort
+        args: ["--profile", "black"]

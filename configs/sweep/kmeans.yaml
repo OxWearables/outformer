@@ -1,0 +1,26 @@
+# @package _global_
+defaults:
+  - /data: c24_light
+  - /model: kmeans
+  - _self_
+
+# search space
+parameters:
+  # data parameters
+  data:
+    window_secs:
+      values: [1, 10, 60]
+  # model parameters
+  model: 
+    n_clusters:
+      distribution: int_uniform
+      min: 2
+      max: 10
+    per_participant:
+      values: [true, false]
+    log1_transform:
+      values: [true, false]
+    mode_window_size:
+      distribution: int_uniform
+      min: 1
+      max: 20

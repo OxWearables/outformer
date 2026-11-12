@@ -1,0 +1,16 @@
+model: kmeans
+
+upsample_minority: true
+
+mode_smoothing: true
+smoothing_half_window_secs: 60
+
+light_feat: log1_light
+n_clusters: 2
+per_participant: true
+n_init: 10
+tol: 1e-4
+max_iter: 300
+algorithm: "lloyd"
+
+

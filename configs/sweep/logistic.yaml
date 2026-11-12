@@ -1,0 +1,41 @@
+# @package _global_
+defaults:
+  - /data: c24_light
+  - /model: logistic
+  - _self_
+
+# search space
+parameters:
+  # model parameters
+  model:
+    # features to input
+    feats.light:
+      values: [true, false]
+    feats.log1_light:
+      values: [true, false]
+    feats.norm_log1_light:
+      values: [true, false]
+    feats.temperature:
+      values: [true, false]
+    feats.norm_temp:
+      values: [true, false]
+    feats.cartesian_time:
+      values: [true, false]
+    feats.acc_feats:
+      values: [true, false]
+  
+    interactions:
+      values: [true, false]
+
+    penalty:
+      values: ["l1", "l2", "elasticnet"]
+
+    C:
+      distribution: log_uniform_values
+      min: 1e-5
+      max: 1e-1
+
+    l1_ratio:
+      distribution: uniform
+      min: 0.0
+      max: 1.0

@@ -1,0 +1,47 @@
+# scalar values of light, temp, and time features and optionally handcrafted accelerometer features
+dataset: CAPTURE24
+save: true
+overwrite: false
+
+# subset of participants
+subset_pids: null
+n_rand_participants: null
+seed: 42
+num_workers: 20
+batch_size: 1
+device: null
+
+# actipy processing
+lowpass_hz: null
+calibrate_gravity: true
+detect_nonwear: true
+actipy_resample_hz: 30
+drop_nan: true
+
+# label merging
+drop_all_undefined: false # drop windows where all the labels are undefined, BUT allows windows with SOME undefined labels
+drop_any_undefined: true # drops ALL rows which have an undefined label
+max_end_secs: 120
+max_left_secs: null
+max_right_secs: null
+
+# window creation
+window_secs: 30
+window_stride_secs: null  # setting to null makes it equal to window_secs
+token_secs: null
+drop_underfill_windows: true
+drop_overfill_windows: true
+
+# data resampling
+resample_accel_hz: null
+resample_light_per_minute: 2
+resample_temp_per_minute: 2
+resample_label_per_minute: 2
+
+# data features
+log1_light: true
+min_max_scale_light: true
+min_max_scale_temp: true
+cartesian_time: true
+acc_window_feats: true
+acc_ssl_embeds: false

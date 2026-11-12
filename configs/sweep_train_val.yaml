@@ -1,0 +1,17 @@
+defaults:
+  - sweep: kmeans
+  - _self_
+
+# Train-val parameters
+val_split: 0.2
+seed: 42
+disable_log: false
+
+# W&B logging
+project_name: "outdoor_light"
+
+# sweep parameters
+method: random
+metric:
+  goal: minimize
+  name: loss

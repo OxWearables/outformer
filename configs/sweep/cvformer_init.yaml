@@ -1,0 +1,30 @@
+# @package _global_
+defaults:
+  - /data: c24_5min_1min
+  - /model: cvformer_small
+  - _self_
+
+# search space
+parameters:
+  # model parameters
+  model:
+    # ===== input related
+    modalities:
+      values:
+        - [norm_log1_light]
+        - [x, y, z]
+        - [accel_embeds]
+        - [norm_log1_light, accel_embeds]
+        - [norm_log1_light, norm_temp, x, y, z]
+        - [norm_log1_light, norm_temp, accel_embeds]
+        - [norm_log1_light, norm_temp, x, y, z, accel_embeds]
+    # ===== architecture related
+    dropout:
+      distribution: log_uniform_values
+      min: 1e-5
+      max: 0.5
+    # optimiser related
+    weight_decay:
+      distribution: log_uniform_values
+      min: 1e-5
+      max: 1

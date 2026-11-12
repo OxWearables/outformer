@@ -1,0 +1,60 @@
+model: outformer
+
+# additional things
+upsample_minority: true
+
+mode_smoothing: false
+smoothing_half_window_secs: 0
+
+# training related
+save_model: false # whether to save the model!
+fast_dev_run: false
+overfit_batches: false
+max_epochs: 100
+accelerator: gpu
+devices: auto
+log_every_n_steps: 1
+patience: 3 # number of validation checks with no improvement before stopping training
+
+# data related
+train_batch_size: 2048
+val_batch_size: 2048
+num_workers: 20
+pin_memory: true
+prefetch_factor: null
+
+# dtypes
+modality_dtype: float32
+label_dtype: float32
+mask_dtype: float32
+matmul_precision: medium
+
+# model related
+model_proj_dims:
+  time_day_sin: 8
+  time_day_cos: 8
+  time_year_sin: 8
+  time_year_cos: 8
+  norm_log1_light: 64
+  norm_temp: 64
+  accel_embeds: 256
+  # x: 32
+  y: 512
+  # z: 32
+  # also lots of accel features
+
+model_dim: 1024
+num_layers: 8
+num_heads: 8
+dim_feedforward: 512
+dropout: 0.1
+pos_encoding_type: none
+lr: 3.3e-5
+betas: [0.9, 0.999]
+weight_decay: 0.013
+
+norm_mods: False
+mod_dropout: False
+
+# prediction threshold
+pred_threshold: 0.5

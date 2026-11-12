@@ -1,0 +1,51 @@
+# @package _global_
+defaults:
+  - /data: c24_light
+  - /model: rf
+  - _self_
+
+# search space
+parameters:
+  # model parameters
+  model:
+    # features to input
+    feats.light:
+      values: [true, false]
+    feats.log1_light:
+      values: [true, false]
+    feats.norm_log1_light:
+      values: [true, false]
+    feats.temperature:
+      values: [true, false]
+    feats.norm_temp:
+      values: [true, false]
+    feats.cartesian_time:
+      values: [true, false]
+    feats.acc_feats:
+      values: [true, false]
+
+    upsample_minority: 
+      values: [true, false]
+    class_weight:
+      values: [null, "balanced", "balanced_subsample"]
+
+    n_estimators:
+      distribution: int_uniform
+      min: 10
+      max: 1000
+
+    criterion:
+      values: ["gini", "entropy", "log_loss"]
+
+    max_depth:
+      distribution: int_uniform
+      min: 5
+      max: 100
+
+    min_samples_leaf:
+      distribution: log_uniform_values
+      min: 1e-5 
+      max: 1e-1
+
+    max_features:
+      values: ["sqrt", "log2"]

@@ -1,0 +1,12 @@
+defaults:
+  - data: c24_5min_1min
+  - model: bestformer_small
+  - _self_
+
+val_split: 0.2
+seed: 42
+
+# WandB logging
+project_name: "outdoor_light_test"
+run_name: null
+disable_log: true  # set to false to log to Weights & Biases

@@ -1,0 +1,47 @@
+# no windows, downsampling to 2hz, no features
+dataset: CAPTURE24
+save: true
+overwrite: false
+
+# subset of participants
+subset_pids: null
+n_rand_participants: null
+seed: 42
+num_workers: 20
+batch_size: 1 # only applicable for accel features
+device: null
+
+# actipy processing
+lowpass_hz: null  # int = None
+calibrate_gravity: true
+detect_nonwear: true
+actipy_resample_hz: 2  # int | None
+drop_nan: false
+
+# label merging
+drop_all_undefined: false
+drop_any_undefined: false
+max_end_secs: 120
+max_left_secs: null
+max_right_secs: null
+
+# window creation
+window_secs: null # don't create windows
+window_stride_secs: null
+token_secs: null
+drop_underfill_windows: false  # bool = False
+drop_overfill_windows: false
+
+# data resampling - no resampling within windows
+resample_accel_hz: null  # int | None 
+resample_light_per_minute: null  # int | None 
+resample_temp_per_minute: null  # int | None 
+resample_label_per_minute: null  # int | None
+
+# data features - don't create any features
+log1_light: false
+min_max_scale_light: false
+min_max_scale_temp: false
+cartesian_time: false
+acc_window_feats: false
+acc_ssl_embeds: false

@@ -1,0 +1,17 @@
+defaults:
+  - sweep: cvformer_large
+  - _self_
+
+# Train-val parameters
+k_folds: 5
+seed: 42
+disable_log: false
+
+# W&B logging
+project_name: "outdoor_light_cross_val"
+
+# sweep parameters
+method: random
+metric:
+  goal: minimize
+  name: loss

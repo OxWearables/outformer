@@ -1,0 +1,58 @@
+# @package _global_
+defaults:
+  - /data: c24_n_sec
+  - /model: outformer
+  - _self_
+
+# search space
+parameters:
+  # data parameters
+  data:
+    window_secs:
+      values: [300, 1800] # 5 v. 30 v. minute windows
+    window_stride_secs: # 1 min v. 5 min strides
+      values: [60, 300]
+  
+  # model parameters
+  model:
+    # ===== input related
+    model_proj_dims.time_day_sin: # == time
+      values: [0, 4, 8, 16]
+    model_proj_dims.time_day_cos:
+      values: [0, 4, 8, 16]
+    model_proj_dims.time_year_sin:
+      values: [0, 4, 8, 16]
+    model_proj_dims.time_year_cos:
+      values: [0, 4, 8, 16]    
+    model_proj_dims.norm_log1_light: # == light
+      values: [0, 16, 32, 64]
+    model_proj_dims.norm_temp: # == temp
+      values: [0, 16, 32, 64]
+    model_proj_dims.accel_embeds: # ssl embeds
+      values: [0, 128, 256, 512]
+    model_proj_dims.x: # raw accel
+      values: [0, 128, 256, 512]
+    model_proj_dims.y:
+      values: [0, 128, 256, 512]
+    model_proj_dims.z:
+      values: [0, 128, 256, 512]
+    # architecture related
+    model_dim:
+      values: [256, 512, 1024]
+    num_layers:
+      values: [2, 4, 8]
+    num_heads:
+      values: [1, 2, 4, 8]
+    dim_feedforward:
+      values: [256, 512, 1024]
+    dropout:
+      distribution: log_uniform_values
+      min: 1e-5
+      max: 0.2
+    pos_encoding_type:
+      values: ["sinusoidal", "learned", "none"]
+    # optimiser related
+    weight_decay:
+      distribution: log_uniform_values
+      min: 1e-5
+      max: 1e-1
