@@ -4,7 +4,7 @@
 
 This repository contains the code for training and deploying Outformer, a multi-modal transformer model that estimates outdoor time from wrist-worn Axivity AX3 sensor data (light, temperature, and acceleration).
 
-![Light-based outdoor prediction](light_figure.png)
+![Light-based outdoor prediction](method_overview.png)
 
 ## Overview
 
